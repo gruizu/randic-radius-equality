@@ -1,0 +1,4 @@
+total=240722772 eq=0 ilic_violations=0 min(R-rad) over non-equality-family=0.431851653 at J?ACJ@OICg?
+total=234372703 eq=0 ilic_violations=0 min(R-rad) over non-equality-family=0.270055610 at J??CE@_K?w?
+total=263262466 eq=0 ilic_violations=0 min(R-rad) over non-equality-family=0.308060412 at J??CB@OICg?
+total=268342624 eq=0 ilic_violations=0 min(R-rad) over non-equality-family=1.070696873 at J??CCD_o_y?

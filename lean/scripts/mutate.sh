@@ -17,4 +17,6 @@ mutate RandicRadius/Inequalities.lean 's|(ha : 2 ≤ a) (hSx : Sx ≤ a - 1)|(ha
 mutate RandicRadius/Bridgeless.lean 's|∀ v, G.degree v = 2 := by|∀ v, G.degree v = 3 := by|' "conclusion degree 3 instead of 2"
 mutate RandicRadius/Bridge.lean 's|3 / 2 - Real.sqrt 2 ≤ 2 - Real.sqrt 2 - 1 / Real.sqrt (2 \* a)|2 - Real.sqrt 2 ≤ 2 - Real.sqrt 2 - 1 / Real.sqrt (2 * a)|' "bridge scalar bound raised to 2 - sqrt 2"
 mutate RandicRadius/Bridge.lean 's|(hδ : ∀ v, 2 ≤ G.degree v) (heq : randic G = rad G) : ∀ v, G.degree v = 2 :=|(hδ : ∀ v, 1 ≤ G.degree v) (heq : randic G = rad G) : ∀ v, G.degree v = 2 :=|' "main theorem with minimum degree 1 (false: K_2)"
+mutate RandicRadius/Section7.lean 's|1 / 2 - 1 / (8 \* a)|1 / 2 - 1 / (4 * a)|' "sharpened f bound with 1/(4a) (false for large a)"
+mutate RandicRadius/Section7.lean 's|(h5 : 2 \* r ≤ 3 \* ℓ + 7)|(h5 : 2 * r ≤ 3 * ℓ + 9)|' "radius bound weakened to 2r ≤ 3l+9 (satisfiable: l=0, x=3, r=4.5, N=9)"
 exit $fail

@@ -14,3 +14,6 @@ it is the explicit hypothesis `RR.IlicStatement`. -/
 #print axioms edge_deletion
 #print axioms leaf_deletion
 #print axioms bridge_decrease
+#print axioms f_lt_half_sub
+#print axioms leaf_budget_step
+#print axioms section7_final
