@@ -1,4 +1,6 @@
-# The equality case in the Randić index–radius inequality
+# Graphs whose Randić index equals their radius
+
+**Author:** Gonzalo Ruiz Utrilla (Madrid, Spain). AI assistance is declared below.
 
 Ilić ([arXiv:2612.21083](https://arxiv.org/abs/2612.21083), 13 December 2026) proved that
 R(G) ≥ rad(G) for every connected graph G other than the even paths P_{2s} (s ≥ 2), where R is the
@@ -28,7 +30,7 @@ conclusion to a false statement and must make the build fail.
 
 ## Contents
 
-- `paper/note.tex`: the note with full proofs (draft).
+- `paper/note.tex`: the note with full proofs.
 - `lean/`: Lean 4 + Mathlib formalization.
 - `computations/`: exhaustive checks with nauty. No other equality graph exists on ≤ 10 vertices.
 

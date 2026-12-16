@@ -8,8 +8,9 @@
 \DeclareMathOperator{\rad}{rad}
 \DeclareMathOperator{\ecc}{ecc}
 
-\title{On the equality case in the Randi\'c index--radius inequality}
-\author{DRAFT --- authors to be confirmed}
+\title{Graphs whose Randi\'c index equals their radius: the case of minimum degree at least two}
+\author{Gonzalo Ruiz Utrilla}
+\address{Madrid, Spain}
 \date{December 2026}
 
 \begin{abstract}
@@ -147,7 +148,7 @@ It remains to rule out graphs $G$ with $R(G)=\rad(G)$ obtained from a bridgeless
 \end{remark}
 
 \section*{Declaration of AI usage}
-The proofs were found with the help of large language models (OpenAI GPT-6.3 Astra and Anthropic Claude), which proposed and cross-checked the arguments; computational checks used nauty. A Lean 4 formalization (https://github.com/gruizu/randic-radius-equality) verifies Corollary~\ref{cor:delta2} in the form ``$\delta(G)\ge2$ and $R(G)=\rad(G)$ imply that $G$ is 2-regular'', with Ili\'c's theorem as an explicit hypothesis; the leaf part of Theorem~\ref{thm:main} is not yet formalized. An adversarial review by GPT-6.3 Astra found three minor inaccuracies, corrected in this version.
+The author found the proofs with the help of large language models (OpenAI GPT-6.3 Astra and Anthropic Claude), which proposed and cross-checked the arguments; computational checks used nauty. A Lean 4 formalization (https://github.com/gruizu/randic-radius-equality) verifies Corollary~\ref{cor:delta2} in the form ``$\delta(G)\ge2$ and $R(G)=\rad(G)$ imply that $G$ is 2-regular'', with Ili\'c's theorem as an explicit hypothesis; the leaf part of Theorem~\ref{thm:main} is not yet formalized. An adversarial review by GPT-6.3 Astra found three minor inaccuracies, corrected in this version.
 
 \begin{thebibliography}{9}
 \bibitem{ilic} A. Ili\'c, preprint arXiv:2612.21083 (2026).

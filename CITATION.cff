@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Graphs whose Randić index equals their radius: the case of minimum degree at least two"
+authors:
+  - family-names: "Ruiz Utrilla"
+    given-names: "Gonzalo"
+date-released: 2026-12-16
+repository-code: "https://github.com/gruizu/randic-radius-equality"
