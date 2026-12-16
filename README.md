@@ -1,29 +1,51 @@
 # The equality case in the Randić index–radius inequality
 
-Ilić (arXiv:2612.21083, December 2026) proved that R(G) ≥ rad(G) for every connected graph G
-other than the even paths, where R is the Randić index, and asked which graphs attain equality.
-The expected answer is K1, P2 and the even cycles.
+Ilić ([arXiv:2612.21083](https://arxiv.org/abs/2612.21083), 13 December 2026) proved that
+R(G) ≥ rad(G) for every connected graph G other than the even paths P_{2s} (s ≥ 2), where R is the
+Randić index, and left open which graphs attain equality. The expected answer is K1, P2 and the even
+cycles.
 
-This repository contains a partial answer:
+This repository contains a partial answer, with proofs, a Lean 4 formalization in progress and
+computer checks.
 
-- **Theorem.** If R(G) = rad(G) and G is not K1, P2 or an even cycle, then G has a leaf, every bridge
-  of G is a pendant edge, all degrees of G are perfect squares, no two leaves share a neighbour, and the
-  core obtained by deleting the leaves is bridgeless with minimum degree ≥ 3.
-- **Corollary.** For connected graphs of minimum degree ≥ 2, equality holds exactly for even cycles.
-  The classification also holds for trees and unicyclic graphs.
+## Results and their status
+
+| Statement | Paper proof | Lean 4 |
+|---|---|---|
+| Real-analytic inequalities behind every lemma (edge deletion, leaf deletion, bridge constant 3/2 − √2) | ✅ | ✅ compiled |
+| Deleting an edge minimising d_u + d_v strictly lowers R (graph level) | ✅ | ✅ compiled |
+| **Bridgeless case:** a connected bridgeless graph with all degrees ≥ 2 and R = rad is 2-regular, i.e. an even cycle | ✅ | ✅ compiled (Ilić's theorem as an explicit hypothesis) |
+| **Bridge theorem:** in any graph with R = rad, every bridge is a pendant edge | ✅ | 🔧 in progress (path-attachment construction compiled) |
+| **Corollary:** for minimum degree ≥ 2, R = rad only for even cycles | ✅ | 🔧 follows once the bridge theorem compiles |
+| Leaves: all degrees perfect squares, no two leaves share a neighbour, core bridgeless with δ ≥ 3 | ✅ | ❌ not yet |
+| Remaining case (bridgeless core with private leaves) | ❌ open | ❌ |
+
+"Compiled" means: built from scratch by GitHub Actions, no `sorry`, and `#print axioms` shows only
+`propext`, `Classical.choice` and `Quot.sound` (see `lean/Check.lean`). Ilić's theorem is not an
+axiom: it appears as the explicit hypothesis `RR.IlicStatement`, because his Lean development is not
+public. CI also runs mutation tests (`lean/scripts/mutate.sh`): each one changes a constant or the
+conclusion to a false statement and must make the build fail.
 
 ## Contents
 
 - `paper/note.tex`: the note with full proofs (draft).
-- `lean/`: Lean 4 + Mathlib formalization (in progress). `RandicRadius/Inequalities.lean` proves the
-  real-analytic inequalities behind every lemma. The graph-theoretic part is being added.
-- `computations/`: exhaustive computer checks with nauty.
+- `lean/`: Lean 4 + Mathlib formalization.
+- `computations/`: exhaustive checks with nauty. No other equality graph exists on ≤ 10 vertices.
 
-## Status
+## Prior work
 
-Work in progress. The proofs have been checked by hand; the Lean formalization is not yet complete.
+- A. Ilić, arXiv:2612.21083 (2026): the inequality and the open question.
+- H. Deng, Z. Tang, J. Zhang, Filomat 29 (2015), arXiv:1210.2543: H(T) > rad(T) for trees and
+  H(G) ≥ rad(G) for unicyclic graphs (equality only for even cycles). Since H ≤ R this already settles
+  the equality question for trees and unicyclic graphs; our proofs of these cases are independent.
+- M. Cygan, M. Pilipczuk, R. Škrekovski, MATCH 67 (2012); M. I. Doig, arXiv:2309.11613 (2023);
+  Z. Dvořák, B. Lidický, R. Škrekovski, European J. Combin. 32 (2011).
+
+To our knowledge (arXiv search on 16 December 2026) the equality classification has not been
+published; corrections are welcome via issues.
 
 ## How this was made
 
-The proofs were found with AI assistance (OpenAI GPT-6.3 Astra and Anthropic Claude), cross-checked by
-hand and by machine.
+The proofs were found with AI assistance: OpenAI GPT-6.3 Astra proposed arguments and Anthropic
+Claude checked them line by line, ran the computations and wrote the Lean code. Everything here is
+work in progress and has not been peer reviewed.
