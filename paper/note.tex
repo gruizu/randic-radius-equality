@@ -22,10 +22,10 @@ Ili\'c recently proved that $R(G)\ge \rad(G)$ for every connected graph $G$ othe
 \maketitle
 
 \section{Introduction}
-For a graph $G$ with degrees $d_v$, the Randi\'c index is $R(G)=\sum_{uv\in E(G)}(d_ud_v)^{-1/2}$. The conjecture $R(G)\ge\rad(G)-1$ goes back to Graffiti, and Fajtlowicz's sharper form $R(G)\ge\rad(G)$ was proved by Ili\'c (arXiv:2612.21083), who showed:
+For a graph $G$ with degrees $d_v$, the Randi\'c index is $R(G)=\sum_{uv\in E(G)}(d_ud_v)^{-1/2}$. Fajtlowicz (Graffiti) conjectured $R(G)\ge\rad(G)-1$, and Caporossi and Hansen~\cite{ch} conjectured the stronger $R(G)\ge\rad(G)$ for all connected graphs other than the even paths. Ili\'c (arXiv:2612.21083) proved the latter:
 
 \begin{theorem}[Ili\'c]\label{thm:ilic}
-If $G$ is connected and $G\ne P_{2s}$ for $s\ge2$, then $R(G)\ge\rad(G)$. Moreover $R(P_{2s})=s-\tfrac32+\sqrt2$.
+If $G$ is connected and $G\ne P_{2s}$ for $s\ge2$, then $R(G)\ge\rad(G)$. Moreover $R(P_{2s})=s-\tfrac32+\sqrt2$ for $s\ge2$.
 \end{theorem}
 
 Equality holds for $K_1$, $P_2$ and $C_{2k}$ ($k\ge2$). Ili\'c reports that exhaustive search through order eight finds no other equality graph and leaves the classification open. We confirmed by exhaustive search (nauty) that there are no other equality graphs on at most $10$ vertices. Our main results are the following; Theorem~\ref{thm:full} in Section~\ref{sec:leaves} shows that the graphs described in Theorem~\ref{thm:main} do not exist, which answers Ili\'c's question.
@@ -78,7 +78,7 @@ $R(G)-R(G-z)=\frac1{\sqrt a}-\big(\frac1{\sqrt{a-1}}-\frac1{\sqrt a}\big)\sum_{x
 If $G$ is connected with at least two vertices and $R(G)\in\mathbb{Q}$, there is a squarefree $q$ with $d_v=q\,m_v^2$ for all $v$. In particular, if $R(G)=\rad(G)$ and $G$ has a leaf, all degrees are perfect squares, and $G$ cannot contain both a vertex of degree $1$ and a vertex of degree $2$.
 \end{lemma}
 \begin{proof}
-Write $d_ud_v=s_{uv}t_{uv}^2$ with $s_{uv}$ squarefree, so that $R(G)=\sum_s c_s\sqrt s$ with rational $c_s\ge0$, and $c_s>0$ whenever some edge has $s_{uv}=s$. Square roots of distinct squarefree integers are linearly independent over $\mathbb{Q}$, so $c_s=0$ for $s>1$: every $d_ud_v$ is a square, i.e.\ adjacent vertices have degrees with the same squarefree part. Connectivity propagates this.
+Write $d_ud_v=s_{uv}t_{uv}^2$ with $s_{uv}$ squarefree, so that $R(G)=\sum_s c_s\sqrt s$ with rational $c_s\ge0$, and $c_s>0$ whenever some edge has $s_{uv}=s$. Square roots of distinct squarefree positive integers are linearly independent over $\mathbb{Q}$ (Besicovitch~\cite{bes}), so $c_s=0$ for $s>1$: every $d_ud_v$ is a square, i.e.\ adjacent vertices have degrees with the same squarefree part. Connectivity propagates this.
 \end{proof}
 
 \section{Leaves in an equality graph}
@@ -133,6 +133,8 @@ $R(G)\ge R(G')+\frac32-\sqrt2>\rad(G')=\rad(G)$.
 \end{proof}
 
 \section{Proofs of the main results}
+We first prove Corollary~\ref{cor:delta2} directly from Theorem~\ref{thm:bridges}, independently of Theorem~\ref{thm:main}, and then use it to prove Theorem~\ref{thm:main}.
+
 
 \begin{proof}[Proof of Corollary~\ref{cor:delta2}]
 By Theorem~\ref{thm:bridges}, $G$ is bridgeless. Let $uv$ minimise $d_u+d_v$. By Lemma~\ref{lem:edge}, $R(G-uv)<R(G)$, and since $uv$ is not a bridge, $\rad(G-uv)\ge\rad(G)$. If $G-uv$ is not an even path, Theorem~\ref{thm:ilic} gives $R(G)>R(G-uv)\ge\rad(G-uv)\ge\rad(G)$. So $G-uv=P_{2s}$; as $\delta(G)\ge2$, $uv$ joins the two ends, and $G=C_{2s}$. Conversely $R(C_{2s})=s=\rad(C_{2s})$.
@@ -242,9 +244,11 @@ If $\ell=0$, then $r\le3$, but $N\ge\Delta\ge9$ gives $r\ge\frac{3\Delta-2}{2\sq
 
 
 \section*{Declaration of AI usage}
-The author found the proofs with the help of large language models (OpenAI GPT-6.3 Astra and Anthropic Claude), which proposed and cross-checked the arguments; computational checks used nauty. A Lean 4 formalization (https://github.com/gruizu/randic-radius-equality) verifies Corollary~\ref{cor:delta2} in the form ``$\delta(G)\ge2$ and $R(G)=\rad(G)$ imply that $G$ is 2-regular'', with Ili\'c's theorem as an explicit hypothesis; the leaf part of Theorem~\ref{thm:main} and Section~\ref{sec:leaves} are not yet formalized. Adversarial reviews by GPT-6.3 Astra found three minor inaccuracies in Sections 2--6 and five minor presentation issues in Section~\ref{sec:leaves}, all corrected in this version.
+The author found the proofs with the help of large language models (OpenAI GPT-6.3 Astra and Anthropic Claude), which proposed and cross-checked the arguments; computational checks used nauty. A Lean 4 formalization (https://github.com/gruizu/randic-radius-equality) verifies Corollary~\ref{cor:delta2} in the form ``$\delta(G)\ge2$ and $R(G)=\rad(G)$ imply that $G$ is 2-regular'', with Ili\'c's theorem as an explicit hypothesis; the leaf part of Theorem~\ref{thm:main} and Section~\ref{sec:leaves} are not yet formalized. Adversarial reviews by GPT-6.3 Astra found three minor inaccuracies in Sections 2--6 and five minor presentation issues in Section~\ref{sec:leaves}; a third, hostile review of the whole note found no counterexample and one false statement about prior work (on the harmonic index), all corrected in this version.
 
 \begin{thebibliography}{9}
+\bibitem{bes} A. S. Besicovitch, On the linear independence of fractional powers of integers, J. London Math. Soc. 15 (1940) 3--6.
+\bibitem{ch} G. Caporossi, P. Hansen, Variable neighborhood search for extremal graphs. 1. The AutoGraphiX system, Discrete Math. 212 (2000) 29--44.
 \bibitem{ilic} A. Ili\'c, preprint arXiv:2612.21083 (2026).
 \bibitem{dtz} H. Deng, Z. Tang, J. Zhang, On a conjecture of Randi\'c index and graph radius, Filomat 29 (2015) 1369--1375; arXiv:1210.2543.
 \bibitem{cps} M. Cygan, M. Pilipczuk, R. \v{S}krekovski, On the inequality between radius and Randi\'c index for graphs, MATCH Commun. Math. Comput. Chem. 67 (2012) 451--466.
