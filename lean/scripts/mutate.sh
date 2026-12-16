@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Mutation tests: each mutation weakens a constant or hypothesis; the build MUST fail.
+set -u
+cd "$(dirname "$0")/.."
+fail=0
+mutate() { # file, sed expression, description
+  cp "$1" "$1.bak"
+  sed -i "$2" "$1"
+  if cmp -s "$1" "$1.bak"; then echo "MUTATION NOT APPLIED: $3"; fail=1
+  elif lake env lean "$1" >/dev/null 2>&1; then echo "SURVIVED (bad): $3"; fail=1
+  else echo "killed (good): $3"; fi
+  mv "$1.bak" "$1"
+}
+mutate RandicRadius/Inequalities.lean 's|Real.sqrt (t \* (t - 1)) - (t - 1) < 1 / 2|Real.sqrt (t * (t - 1)) - (t - 1) < 1 / 3|' "f(t) < 1/3 instead of 1/2"
+mutate RandicRadius/Inequalities.lean 's|3 / 2 - Real.sqrt 2 ≤ 2 - Real.sqrt 2|7 / 4 - Real.sqrt 2 ≤ 2 - Real.sqrt 2|' "bridge constant 7/4 instead of 3/2"
+mutate RandicRadius/Inequalities.lean 's|(ha : 2 ≤ a) (hSx : Sx ≤ a - 1)|(ha : 2 ≤ a) (hSx : Sx ≤ 2 * a)|' "leaf lemma with false bound Sx ≤ 2a"
+mutate RandicRadius/Bridgeless.lean 's|∀ v, G.degree v = 2 := by|∀ v, G.degree v = 3 := by|' "conclusion degree 3 instead of 2"
+exit $fail
