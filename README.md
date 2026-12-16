@@ -44,9 +44,9 @@ conclusion to a false statement and must make the build fail.
 ## Prior work
 
 - A. Ilić, arXiv:2612.21083 (2026): the inequality and the open question.
-- H. Deng, Z. Tang, J. Zhang, Filomat 29 (2015), arXiv:1210.2543: H(T) > rad(T) for trees and
-  H(G) ≥ rad(G) for unicyclic graphs (equality only for even cycles). Since H ≤ R this already settles
-  the equality question for trees and unicyclic graphs; our proofs of these cases are independent.
+- H. Deng, Z. Tang, J. Zhang, Filomat 29 (2015), arXiv:1210.2543: using the harmonic index, R(T) > rad(T) + 1/15
+  for every tree other than K1 and the even paths, and R(G) ≥ rad(G) for unicyclic graphs. This already settles the
+  equality question for trees; our proof of that case is independent.
 - M. Cygan, M. Pilipczuk, R. Škrekovski, MATCH 67 (2012); M. I. Doig, arXiv:2309.11613 (2023);
   Z. Dvořák, B. Lidický, R. Škrekovski, European J. Combin. 32 (2011).
 
