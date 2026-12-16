@@ -2,6 +2,8 @@
 
 **Author:** Gonzalo Ruiz Utrilla (Madrid, Spain). AI assistance is declared below.
 
+**Cite as:** G. Ruiz Utrilla, *Graphs whose Randić index equals their radius: the case of minimum degree at least two*, Zenodo (2026), [doi:10.5281/zenodo.25286628](https://doi.org/10.5281/zenodo.25286628). All versions: [10.5281/zenodo.25286625](https://doi.org/10.5281/zenodo.25286625).
+
 Ilić ([arXiv:2612.21083](https://arxiv.org/abs/2612.21083), 13 December 2026) proved that
 R(G) ≥ rad(G) for every connected graph G other than the even paths P_{2s} (s ≥ 2), where R is the
 Randić index, and left open which graphs attain equality. The expected answer is K1, P2 and the even
