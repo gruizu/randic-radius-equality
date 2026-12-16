@@ -53,7 +53,7 @@ Throughout, $G$ is a finite simple connected graph and $\ecc_G(x)=\max_y d_G(x,y
 \section{Edge and leaf deletion}
 
 \begin{lemma}\label{lem:edge}
-Let $uv\in E(G)$ with $a=d_u\ge2$, $b=d_v\ge2$, and suppose $d_x\ge b$ for all $x\in N(u)\setminus\{v\}$ and $d_y\ge a$ for all $y\in N(v)\setminus\{u\}$. Then $R(G-uv)<R(G)$. The hypotheses hold whenever $uv$ minimises $d_u+d_v$ over all edges.
+Let $uv\in E(G)$ with $a=d_u\ge2$, $b=d_v\ge2$, and suppose $d_x\ge b$ for all $x\in N(u)\setminus\{v\}$ and $d_y\ge a$ for all $y\in N(v)\setminus\{u\}$. Then $R(G-uv)<R(G)$. The two neighbourhood inequalities hold whenever $uv$ minimises $d_u+d_v$ over all edges.
 \end{lemma}
 \begin{proof}
 Only edges at $u$ or $v$ change. With $\Delta=R(G-uv)-R(G)$,
@@ -139,15 +139,15 @@ By Theorem~\ref{thm:bridges}, $G$ is bridgeless. Let $uv$ minimise $d_u+d_v$. By
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 By Corollary~\ref{cor:delta2} and the tree corollary, $G$ has a leaf and a cycle. Items 2--4 are Theorem~\ref{thm:bridges}, Lemma~\ref{lem:sqfree} and Lemma~\ref{lem:leafcrit}. Let $S$ be the set of neighbours of leaves. Then $d_F(v)=d_G(v)-1\ge3$ for $v\in S$ and $d_F(v)=d_G(v)\ge4$ otherwise. A bridge of $F$ would be a bridge of $G$ between two non-leaves, so $F$ is bridgeless; it is connected because only leaves were removed.
 
-For $x\in F$, distances between vertices of $F$ are the same in $F$ and in $G$, so $\ecc_F(x)\le\ecc_{G-z}(x)$ for any leaf $z$, and $\ecc_G(x)\le\ecc_F(x)+1$. A centre of $G-z$ may be taken in $F$ (a leaf never has smaller eccentricity than its neighbour). Hence $\rad(G)-1\le\rad(F)\le\rad(G-z)=\rad(G)-1$ by Lemma~\ref{lem:leafcrit}. Deleting the leaves one at a time strictly decreases $R$ by Lemma~\ref{lem:leaf}, so $R(F)<R(G)=\rad(F)+1$; and $R(F)>\rad(F)$ by Corollary~\ref{cor:delta2}, since $\delta(F)\ge3$ excludes cycles.
+For $x\in F$, distances between vertices of $F$ are the same in $F$ and in $G$, so $\ecc_F(x)\le\ecc_{G-z}(x)$ for any leaf $z$, and $\ecc_G(x)\le\ecc_F(x)+1$. A centre of $G-z$ may be taken in $F$ (a leaf never has smaller eccentricity than its neighbour). Hence $\rad(G)-1\le\rad(F)\le\rad(G-z)=\rad(G)-1$ by Lemma~\ref{lem:leafcrit}. Deleting the leaves one at a time strictly decreases $R$ by Lemma~\ref{lem:leaf}, so $R(F)<R(G)=\rad(F)+1$; and $R(F)>\rad(F)$ by Theorem~\ref{thm:ilic} (as $\delta(F)\ge3$, $F$ is not a path) together with Corollary~\ref{cor:delta2} (as $\delta(F)\ge3$, $F$ is not a cycle).
 \end{proof}
 
 \begin{remark}
-It remains to rule out bridgeless graphs $F$ with $\delta(F)\ge3$ to which at most one pendant leaf is attached at each vertex, with all resulting degrees perfect squares. The smallest candidates have many vertices: every non-leaf has degree at least $4$, and Lemma~\ref{lem:leaf} combined with $R(G)-R(F)<1$ bounds the number of low-degree support vertices.
+It remains to rule out graphs $G$ with $R(G)=\rad(G)$ obtained from a bridgeless graph $F$ with $\delta(F)\ge3$ by attaching at most one pendant leaf at each vertex, with all resulting degrees perfect squares. (The structural conditions alone do not suffice: $K_4$ with a leaf at every vertex has $R=7/2$ and $\rad=2$.) The smallest candidates have many vertices: every non-leaf has degree at least $4$, and Lemma~\ref{lem:leaf} combined with $R(G)-R(F)<1$ bounds the number of low-degree support vertices.
 \end{remark}
 
 \section*{Declaration of AI usage}
-The proofs were found with the help of large language models (OpenAI GPT-6.3 Astra and Anthropic Claude), which proposed and cross-checked the arguments; computational checks used nauty. [Lean 4 formalization: in progress.]
+The proofs were found with the help of large language models (OpenAI GPT-6.3 Astra and Anthropic Claude), which proposed and cross-checked the arguments; computational checks used nauty. A Lean 4 formalization (https://github.com/gruizu/randic-radius-equality) verifies Corollary~\ref{cor:delta2} in the form ``$\delta(G)\ge2$ and $R(G)=\rad(G)$ imply that $G$ is 2-regular'', with Ili\'c's theorem as an explicit hypothesis; the leaf part of Theorem~\ref{thm:main} is not yet formalized. An adversarial review by GPT-6.3 Astra found three minor inaccuracies, corrected in this version.
 
 \begin{thebibliography}{9}
 \bibitem{ilic} A. Ili\'c, preprint arXiv:2612.21083 (2026).
