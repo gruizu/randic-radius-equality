@@ -2,7 +2,7 @@
 
 **Author:** Gonzalo Ruiz Utrilla (Madrid, Spain). AI assistance is declared below.
 
-**Cite as:** G. Ruiz Utrilla, *Graphs whose Randić index equals their radius*, Zenodo (2026), [doi:10.5281/zenodo.25286625](https://doi.org/10.5281/zenodo.25286625) (all versions). Version 2 (full classification): [10.5281/zenodo.25290903](https://doi.org/10.5281/zenodo.25290903); version 1 (minimum degree ≥ 2 only): [10.5281/zenodo.25286628](https://doi.org/10.5281/zenodo.25286628).
+**Cite as:** G. Ruiz Utrilla, *Graphs whose Randić index equals their radius*, Zenodo (2026), [doi:10.5281/zenodo.25286625](https://doi.org/10.5281/zenodo.25286625) (all versions). Version 3 (current; corrections to v2): [10.5281/zenodo.25299783](https://doi.org/10.5281/zenodo.25299783); version 2 (full classification): [10.5281/zenodo.25290903](https://doi.org/10.5281/zenodo.25290903); version 1 (minimum degree ≥ 2 only): [10.5281/zenodo.25286628](https://doi.org/10.5281/zenodo.25286628).
 
 Ilić ([arXiv:2612.21083](https://arxiv.org/abs/2612.21083), 13 December 2026) proved that
 R(G) ≥ rad(G) for every connected graph G other than the even paths P_{2s} (s ≥ 2), where R is the
