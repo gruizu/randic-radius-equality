@@ -1,0 +1,10 @@
+name = "RandicRadius"
+defaultTargets = ["RandicRadius"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "653a4da2b9c9e013d9a8be5069c589b78d24abd7"
+
+[[lean_lib]]
+name = "RandicRadius"
