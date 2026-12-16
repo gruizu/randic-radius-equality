@@ -22,7 +22,7 @@ Ili\'c recently proved that $R(G)\ge \rad(G)$ for every connected graph $G$ othe
 \maketitle
 
 \section{Introduction}
-For a graph $G$ with degrees $d_v$, the Randi\'c index is $R(G)=\sum_{uv\in E(G)}(d_ud_v)^{-1/2}$. Fajtlowicz (Graffiti) conjectured $R(G)\ge\rad(G)-1$, and Caporossi and Hansen~\cite{ch} conjectured the stronger $R(G)\ge\rad(G)$ for all connected graphs other than the even paths. Ili\'c (arXiv:2612.21083) proved the latter:
+For a graph $G$ with degrees $d_v$, the Randi\'c index is $R(G)=\sum_{uv\in E(G)}(d_ud_v)^{-1/2}$. Fajtlowicz (Graffiti) conjectured $R(G)\ge\rad(G)-1$, and Caporossi and Hansen~\cite{ch} conjectured the stronger $R(G)\ge\rad(G)$ for all connected graphs other than the even paths. Partial results were obtained earlier, for instance for graphs of maximum degree at most $4$~\cite{cps} and for trees and graphs of small cyclomatic number~\cite{dtz}. Ili\'c~\cite{ilic} proved the full conjecture, using among other tools the diameter bound of~\cite{dls}:
 
 \begin{theorem}[Ili\'c]\label{thm:ilic}
 If $G$ is connected and $G\ne P_{2s}$ for $s\ge2$, then $R(G)\ge\rad(G)$. Moreover $R(P_{2s})=s-\tfrac32+\sqrt2$ for $s\ge2$.
@@ -48,7 +48,7 @@ If $G$ is connected with $\delta(G)\ge2$, then $R(G)=\rad(G)$ if and only if $G$
 \begin{corollary}
 The classification $R(G)=\rad(G)\iff G\in\{K_1,P_2,C_{2k}\}$ holds for trees and for unicyclic graphs.
 \end{corollary}
-For trees this also follows from Deng, Tang and Zhang (Filomat 2015), who proved, using the harmonic index, that $R(T)>\rad(T)+\frac1{15}$ for every tree $T$ other than $K_1$ and the even paths, and that $R(G)\ge\rad(G)$ for unicyclic $G$. Our proof is independent of theirs. For a unicyclic graph the core $F$ of Theorem~\ref{thm:main} would be a cycle, contradicting $\delta(F)\ge3$.
+For trees this also follows from Deng, Tang and Zhang~\cite{dtz}, who proved, using the harmonic index, that $R(T)>\rad(T)+\frac1{15}$ for every tree $T$ other than $K_1$ and the even paths, and that $R(G)\ge\rad(G)$ for unicyclic $G$. Our proof is independent of theirs. For a unicyclic graph the core $F$ of Theorem~\ref{thm:main} would be a cycle, contradicting $\delta(F)\ge3$.
 
 Throughout, $G$ is a finite simple connected graph and $\ecc_G(x)=\max_y d_G(x,y)$.
 
@@ -178,7 +178,7 @@ Summing, $R(G)-R(F)>\frac23\sum_S a_s^{-1/2}$, while $R(G)-R(F)<1$ by Theorem~\r
 If $v\in V(F)\setminus S$ has $a_v=4$, then $R(G-v)<R(G)$.
 \end{lemma}
 \begin{proof}
-For $u\in N(v)$ write $a=a_u\ge2$ ($v$ has no leaf neighbour). The edge $uv$ contributes $\frac{1}{2\sqrt a}$ to $R(G)$. The surviving edges whose weight increases are those at the neighbours of $v$; for such an edge $xy$ with old weights $\alpha=d_x^{-1/2}$, $\beta=d_y^{-1/2}$ and new weights $\alpha'\ge\alpha$, $\beta'\ge\beta$ we have $\alpha'\beta'-\alpha\beta\le(\alpha'-\alpha)\beta'+\alpha'(\beta'-\beta)$ and charge each term to the corresponding endpoint. The total charge to $u$ is at most $\big(\frac1{\sqrt{a-1}}-\frac1{\sqrt a}\big)(a-1)=\frac{f(a)}{\sqrt a}<\frac1{2\sqrt a}$, since every new weight is at most $1$. Summing over $u\in N(v)$ gives the claim.
+For $u\in N(v)$ write $a=a_u\ge2$ ($v$ has no leaf neighbour). The edge $uv$ contributes $\frac{1}{2\sqrt a}$ to $R(G)$. The surviving edges whose weight increases are those at the neighbours of $v$; for such an edge $xy$ with old weights $\alpha=d_x^{-1/2}$, $\beta=d_y^{-1/2}$ and new weights $\alpha'\ge\alpha$, $\beta'\ge\beta$ we have the identity $\alpha'\beta'-\alpha\beta=(\alpha'-\alpha)\beta+\alpha'(\beta'-\beta)$, and we charge each term to the corresponding endpoint. The total charge to $u$ is at most $\big(\frac1{\sqrt{a-1}}-\frac1{\sqrt a}\big)(a-1)=\frac{f(a)}{\sqrt a}<\frac1{2\sqrt a}$, since every new weight is at most $1$. Summing over $u\in N(v)$ gives the claim.
 \end{proof}
 
 \begin{lemma}\label{lem:four}
@@ -193,7 +193,7 @@ So let $s\in N(v)\cap S$ with leaf $z$. Since $F$ is bridgeless, each component 
 
 \emph{(ii) $G-v$ connected.} For $x\in V(G-v)\setminus\{z\}$ we have $d_G(x,v)\le d_G(x,s)+1=d_G(x,z)$, so $\ecc_G(x)$ is attained at a vertex other than $v$, and $\ecc_{G-v}(x)\ge\ecc_G(x)\ge r$. The leaf $z$ is not a centre of $G-v$, its eccentricity exceeding that of $s$. Thus $\rad(G-v)\ge r$. Also $s$ keeps degree $a_s-1\ge3$, so $G-v$ is not a path. By Lemma~\ref{lem:vdel} and Theorem~\ref{thm:ilic}, $r=R(G)>R(G-v)\ge\rad(G-v)\ge r$, a contradiction.
 
-\emph{(iii) Two components.} Say $s\in C_1$, and let $D_i$ be the component of $G-v$ containing $C_i$ (it consists of $C_i$ and the leaves attached to it). Each $C_i$ contains a core vertex $y_i$ with $d_G(v,y_i)\ge2$: otherwise $C_i$ consists of the at most two $F$-neighbours of $v$ in $C_i$, which would have $d_F\le2$. For $x\in V(G)\setminus\{z\}$ choose $i$ with $x\notin D_i$; every $x$--$y_i$ path passes through $v$ (trivially if $x=v$), so $d_G(x,y_i)=d_G(x,v)+d_G(v,y_i)\ge d_G(x,v)+2\ge d_G(x,z)$, so deleting $z$ does not decrease $\ecc(x)$. Hence $\rad(G-z)\ge\rad(G)$, contradicting Lemma~\ref{lem:leafcrit}.
+\emph{(iii) Two components.} Say $s\in C_1$, and let $D_i$ be the component of $G-v$ containing $C_i$ (it consists of $C_i$ and the leaves attached to it). Each $C_i$ contains a core vertex $y_i$ with $d_G(v,y_i)\ge2$: otherwise $C_i$ consists of the at most two $F$-neighbours of $v$ in $C_i$, which would have $d_F\le2$. Note that $y_i\ne z$ (it is a core vertex) and $d_G(v,z)=2$ (via $s$), so $d_G(x,z)\le d_G(x,v)+2$ for every $x$. For $x\in V(G)\setminus\{z\}$ choose $i$ with $x\notin D_i$; every $x$--$y_i$ path passes through $v$ (trivially if $x=v$), so $d_G(x,y_i)=d_G(x,v)+d_G(v,y_i)\ge d_G(x,v)+2\ge d_G(x,z)$. Thus $\ecc_G(x)$ is attained at a vertex other than $z$, and deleting $z$ does not decrease $\ecc(x)$. Hence $\rad(G-z)\ge\rad(G)$, contradicting Lemma~\ref{lem:leafcrit}.
 
 The remaining statements follow from Lemma~\ref{lem:budget} and the fact that every $a_v$ is a perfect square; $\Delta\ge9$ because $N\ge4$.
 \end{proof}
@@ -237,19 +237,19 @@ The graphs listed satisfy equality. Suppose $G$ is another equality graph; by Th
 
 If $\ell\ge5$, then by Lemma~\ref{lem:packing} and AM--GM, $(N-1)^2\ge(\Delta+9\ell-11)^2\ge4\Delta(9\ell-11)$, while Lemmas~\ref{lem:order} and~\ref{lem:packing} give $(N-1)^2<12\Delta(\frac{3\ell}2+\frac72)=(18\ell+42)\Delta$. But $36\ell-44>18\ell+42$ for $\ell\ge5$.
 
-If $1\le\ell\le4$, then $r\ge\frac{3\Delta+12\ell-2}{2\sqrt\Delta}\ge3\sqrt{4\ell-\frac23}$ by AM--GM, that is $r>5,8,10,11$ for $\ell=1,2,3,4$, whereas $r\le5,6,8,9$ respectively.
+If $1\le\ell\le4$, then $r\ge\frac{3\Delta+12\ell-2}{2\sqrt\Delta}\ge\sqrt{36\ell-6}$ by AM--GM, that is $r>5,8,10,11$ for $\ell=1,2,3,4$, whereas $r\le5,6,8,9$ respectively.
 
 If $\ell=0$, then $r\le3$, but $N\ge\Delta\ge9$ gives $r\ge\frac{3\Delta-2}{2\sqrt\Delta}\ge\frac{25}6$, as $x\mapsto\frac{3x^2-2}{2x}$ is increasing.
 \end{proof}
 
 
 \section*{Declaration of AI usage}
-The author found the proofs with the help of large language models (OpenAI GPT-6.3 Astra and Anthropic Claude), which proposed and cross-checked the arguments; computational checks used nauty. A Lean 4 formalization (https://github.com/gruizu/randic-radius-equality) verifies Corollary~\ref{cor:delta2} in the form ``$\delta(G)\ge2$ and $R(G)=\rad(G)$ imply that $G$ is 2-regular'', with Ili\'c's theorem as an explicit hypothesis; the leaf part of Theorem~\ref{thm:main} and Section~\ref{sec:leaves} are not yet formalized. Adversarial reviews by GPT-6.3 Astra found three minor inaccuracies in Sections 2--6 and five minor presentation issues in Section~\ref{sec:leaves}; a third, hostile review of the whole note found no counterexample and one false statement about prior work (on the harmonic index), all corrected in this version.
+The author found the proofs with the help of large language models (OpenAI GPT-6.3 Astra and Anthropic Claude), which proposed and cross-checked the arguments; computational checks used nauty. A Lean 4 formalization (https://github.com/gruizu/randic-radius-equality) verifies Corollary~\ref{cor:delta2} in the form ``$\delta(G)\ge2$ and $R(G)=\rad(G)$ imply that $G$ is 2-regular'', with Ili\'c's theorem as an explicit hypothesis; the leaf part of Theorem~\ref{thm:main} and Section~\ref{sec:leaves} are not yet formalized. Adversarial reviews by GPT-6.3 Astra found three minor inaccuracies in Sections 2--6 and five minor presentation issues in Section~\ref{sec:leaves}; a third, hostile review of the whole note found no counterexample and one false statement about prior work (on the harmonic index), all corrected; the AI screening reports of AIRR (ARR-2026-7753FJ86CT9YJRXD) pointed out uncited references and two places needing more detail, corrected in this version.
 
 \begin{thebibliography}{9}
 \bibitem{bes} A. S. Besicovitch, On the linear independence of fractional powers of integers, J. London Math. Soc. 15 (1940) 3--6.
 \bibitem{ch} G. Caporossi, P. Hansen, Variable neighborhood search for extremal graphs. 1. The AutoGraphiX system, Discrete Math. 212 (2000) 29--44.
-\bibitem{ilic} A. Ili\'c, preprint arXiv:2612.21083 (2026).
+\bibitem{ilic} A. Ili\'c, The Randi\'c index and the radius of a graph, preprint, arXiv:2612.21083 (2026).
 \bibitem{dtz} H. Deng, Z. Tang, J. Zhang, On a conjecture of Randi\'c index and graph radius, Filomat 29 (2015) 1369--1375; arXiv:1210.2543.
 \bibitem{cps} M. Cygan, M. Pilipczuk, R. \v{S}krekovski, On the inequality between radius and Randi\'c index for graphs, MATCH Commun. Math. Comput. Chem. 67 (2012) 451--466.
 \bibitem{dls} Z. Dvo\v{r}\'ak, B. Lidick\'y, R. \v{S}krekovski, Randi\'c index and the diameter of a graph, European J. Combin. 32 (2011) 434--442.
