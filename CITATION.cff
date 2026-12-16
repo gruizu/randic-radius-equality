@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Graphs whose Randić index equals their radius: the case of minimum degree at least two"
+title: "Graphs whose Randić index equals their radius"
 authors:
   - family-names: "Ruiz Utrilla"
     given-names: "Gonzalo"

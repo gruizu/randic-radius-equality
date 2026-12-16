@@ -2,15 +2,17 @@
 
 **Author:** Gonzalo Ruiz Utrilla (Madrid, Spain). AI assistance is declared below.
 
-**Cite as:** G. Ruiz Utrilla, *Graphs whose Randić index equals their radius: the case of minimum degree at least two*, Zenodo (2026), [doi:10.5281/zenodo.25286628](https://doi.org/10.5281/zenodo.25286628). All versions: [10.5281/zenodo.25286625](https://doi.org/10.5281/zenodo.25286625).
+**Cite as:** G. Ruiz Utrilla, *Graphs whose Randić index equals their radius*, Zenodo (2026), [doi:10.5281/zenodo.25286625](https://doi.org/10.5281/zenodo.25286625) (all versions). Version 1 (minimum degree ≥ 2 only): [10.5281/zenodo.25286628](https://doi.org/10.5281/zenodo.25286628).
 
 Ilić ([arXiv:2612.21083](https://arxiv.org/abs/2612.21083), 13 December 2026) proved that
 R(G) ≥ rad(G) for every connected graph G other than the even paths P_{2s} (s ≥ 2), where R is the
 Randić index, and left open which graphs attain equality. The expected answer is K1, P2 and the even
 cycles.
 
-This repository contains a partial answer, with proofs, a Lean 4 formalization in progress and
-computer checks.
+**Main result (version 2, 16 December 2026).** Assuming Ilić's theorem, R(G) = rad(G) holds exactly
+for K1, P2 and the even cycles. The full proof is on paper (paper/note.pdf, Section 7 for the last
+case) and was refereed adversarially by GPT-6.3 Astra (verdict: minor revision, fixes applied). The
+Lean 4 formalization covers the minimum-degree ≥ 2 case; the case with leaves is not yet formalized.
 
 ## Results and their status
 
@@ -22,7 +24,8 @@ computer checks.
 | **Bridge theorem:** in any graph with R = rad, every bridge is a pendant edge | ✅ | ✅ compiled for minimum degree ≥ 2 (`RR.no_bridge`); general version with leaves not yet |
 | **Main theorem:** for connected G with minimum degree ≥ 2, R = rad forces G to be 2-regular, i.e. a cycle (`RR.main_delta_two`) | ✅ | ✅ compiled (Ilić's theorem as an explicit hypothesis) |
 | Leaves: all degrees perfect squares, no two leaves share a neighbour, core bridgeless with δ ≥ 3 | ✅ | ❌ not yet |
-| Remaining case (bridgeless core with private leaves) | ❌ open | ❌ |
+| **Remaining case (bridgeless core with private leaves): no such graph exists** (summed edge deletion + distance-3 packing, Section 7) | ✅ | ❌ not yet |
+| **Full classification:** R = rad iff G ∈ {K1, P2, C_2k} | ✅ | ❌ (only δ ≥ 2) |
 
 "Compiled" means: built from scratch by GitHub Actions, no `sorry`, and `#print axioms` shows only
 `propext`, `Classical.choice` and `Quot.sound` (see `lean/Check.lean`). Ilić's theorem is not an
@@ -32,7 +35,8 @@ conclusion to a false statement and must make the build fail.
 
 ## Contents
 
-- `paper/note.tex`: the note with full proofs.
+- `paper/note.tex`, `paper/note.pdf`: the note with full proofs.
+- `review/`: the adversarial referee reports and what was changed.
 - `lean/`: Lean 4 + Mathlib formalization.
 - `computations/`: exhaustive checks with nauty. No other equality graph exists on ≤ 10 vertices.
 
@@ -45,8 +49,8 @@ conclusion to a false statement and must make the build fail.
 - M. Cygan, M. Pilipczuk, R. Škrekovski, MATCH 67 (2012); M. I. Doig, arXiv:2309.11613 (2023);
   Z. Dvořák, B. Lidický, R. Škrekovski, European J. Combin. 32 (2011).
 
-To our knowledge (arXiv search on 16 December 2026) the equality classification has not been
-published; corrections are welcome via issues.
+To our knowledge (arXiv search on 16 December 2026) the equality classification had not been
+published before this work; corrections are welcome via issues.
 
 ## How this was made
 

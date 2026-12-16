@@ -8,7 +8,7 @@
 \DeclareMathOperator{\rad}{rad}
 \DeclareMathOperator{\ecc}{ecc}
 
-\title[Randi\'c index equal to radius]{Graphs whose Randi\'c index equals their radius: the case of minimum degree at least two}
+\title[Randi\'c index equal to radius]{Graphs whose Randi\'c index equals their radius}
 \author{Gonzalo Ruiz Utrilla}
 \address{Madrid, Spain}
 \date{December 2026}
@@ -17,7 +17,7 @@
 
 \begin{document}
 \begin{abstract}
-Ili\'c recently proved that $R(G)\ge \rad(G)$ for every connected graph $G$ other than the even paths $P_{2s}$, $s\ge2$, where $R$ is the Randi\'c index, and asked for a classification of the graphs attaining equality; the expected answer is $K_1$, $P_2$ and the even cycles. We show that every further equality graph, if one exists, must contain a leaf, all its bridges must be pendant edges, all its degrees must be perfect squares, no two leaves can share a neighbour, and deleting its leaves leaves a bridgeless core $F$ of minimum degree at least $3$ with $\rad(F)=\rad(G)-1$ and $\rad(F)<R(F)<\rad(F)+1$. In particular, equality holds for a connected graph of minimum degree at least $2$ if and only if it is an even cycle, and the classification also holds for trees and unicyclic graphs.
+Ili\'c recently proved that $R(G)\ge \rad(G)$ for every connected graph $G$ other than the even paths $P_{2s}$, $s\ge2$, where $R$ is the Randi\'c index, and asked for a classification of the graphs attaining equality; the expected answer is $K_1$, $P_2$ and the even cycles. We show that every further equality graph, if one exists, must contain a leaf, all its bridges must be pendant edges, all its degrees must be perfect squares, no two leaves can share a neighbour, and deleting its leaves leaves a bridgeless core $F$ of minimum degree at least $3$ with $\rad(F)=\rad(G)-1$ and $\rad(F)<R(F)<\rad(F)+1$. Combining this structure with a summed edge-deletion inequality and a distance-three packing argument, we show that no such graph exists. Hence, assuming Ili\'c's theorem, $R(G)=\rad(G)$ holds exactly for $K_1$, $P_2$ and the even cycles.
 \end{abstract}
 \maketitle
 
@@ -28,7 +28,7 @@ For a graph $G$ with degrees $d_v$, the Randi\'c index is $R(G)=\sum_{uv\in E(G)
 If $G$ is connected and $G\ne P_{2s}$ for $s\ge2$, then $R(G)\ge\rad(G)$. Moreover $R(P_{2s})=s-\tfrac32+\sqrt2$.
 \end{theorem}
 
-Equality holds for $K_1$, $P_2$ and $C_{2k}$ ($k\ge2$). Ili\'c reports that exhaustive search through order eight finds no other equality graph and leaves the classification open. We confirmed by exhaustive search (nauty) that there are no other equality graphs on at most $10$ vertices. Our main results are the following.
+Equality holds for $K_1$, $P_2$ and $C_{2k}$ ($k\ge2$). Ili\'c reports that exhaustive search through order eight finds no other equality graph and leaves the classification open. We confirmed by exhaustive search (nauty) that there are no other equality graphs on at most $10$ vertices. Our main results are the following; Theorem~\ref{thm:full} in Section~\ref{sec:leaves} shows that the graphs described in Theorem~\ref{thm:main} do not exist, which answers Ili\'c's question.
 
 \begin{theorem}\label{thm:main}
 Let $G$ be connected with $R(G)=\rad(G)$, and $G\notin\{K_1,P_2\}\cup\{C_{2k}:k\ge2\}$. Then:
@@ -144,12 +144,105 @@ By Corollary~\ref{cor:delta2} and the tree corollary, $G$ has a leaf and a cycle
 For $x\in F$, distances between vertices of $F$ are the same in $F$ and in $G$, so $\ecc_F(x)\le\ecc_{G-z}(x)$ for any leaf $z$, and $\ecc_G(x)\le\ecc_F(x)+1$. A centre of $G-z$ may be taken in $F$ (a leaf never has smaller eccentricity than its neighbour). Hence $\rad(G)-1\le\rad(F)\le\rad(G-z)=\rad(G)-1$ by Lemma~\ref{lem:leafcrit}. Deleting the leaves one at a time strictly decreases $R$ by Lemma~\ref{lem:leaf}, so $R(F)<R(G)=\rad(F)+1$; and $R(F)>\rad(F)$ by Theorem~\ref{thm:ilic} (as $\delta(F)\ge3$, $F$ is not a path) together with Corollary~\ref{cor:delta2} (as $\delta(F)\ge3$, $F$ is not a cycle).
 \end{proof}
 
-\begin{remark}
-It remains to rule out graphs $G$ with $R(G)=\rad(G)$ obtained from a bridgeless graph $F$ with $\delta(F)\ge3$ by attaching at most one pendant leaf at each vertex, with all resulting degrees perfect squares. (The structural conditions alone do not suffice: $K_4$ with a leaf at every vertex has $R=7/2$ and $\rad=2$.) The smallest candidates have many vertices: every non-leaf has degree at least $4$, and Lemma~\ref{lem:leaf} combined with $R(G)-R(F)<1$ bounds the number of low-degree support vertices.
-\end{remark}
+\section{The remaining case}\label{sec:leaves}
+
+Throughout this section $G$ is a connected graph with $R(G)=\rad(G)=:r$ and $G\notin\{K_1,P_2\}\cup\{C_{2k}:k\ge2\}$. By Theorem~\ref{thm:main}, $G$ has a leaf; let $F$, $S$ be its core and the set of support vertices (neighbours of leaves). We write $a_v=d_G(v)$, $\varepsilon_v=1$ if $v\in S$ and $\varepsilon_v=0$ otherwise, so that $d_F(v)=a_v-\varepsilon_v$ for $v\in V(F)$. Let $N=|V(F)|$ and $\Delta=\Delta(G)$. By Theorem~\ref{thm:main}, every $a_v$ ($v\in V(F)$) is a perfect square at least $4$, $F$ is connected and bridgeless with $\delta(F)\ge3$, and $\rad(F)=r-1$. We derive a contradiction, which proves:
+
+\begin{theorem}\label{thm:full}
+Assuming Theorem~\ref{thm:ilic}, a connected graph $G$ satisfies $R(G)=\rad(G)$ if and only if $G\in\{K_1,P_2\}\cup\{C_{2k}:k\ge2\}$.
+\end{theorem}
+
+For an edge $e$ put $A_e=R(G-e)-R(G)$, and $t_a=\sqrt{a/(a-1)}-1$, so that $(a-1)t_a=f(a)$ with $f$ as in Lemma~\ref{lem:edge}.
+
+\begin{lemma}\label{lem:Ae}
+$A_e\ge0$ for every $e\in E(F)$.
+\end{lemma}
+\begin{proof}
+Since $F$ is bridgeless, $G-e$ is connected; it still contains a cycle ($\delta(F)\ge3$ forces cyclomatic number at least $2$), so it is not a path, and $\rad(G-e)\ge\rad(G)$. By Theorem~\ref{thm:ilic}, $R(G-e)\ge\rad(G-e)\ge r=R(G)$.
+\end{proof}
+
+\begin{lemma}\label{lem:budget}
+$\sum_{s\in S}a_s^{-1/2}<\frac32$. Consequently at most two vertices $s\in S$ have $a_s=4$, and $\sum_{s\in S}a_s^{-1}<\frac34$.
+\end{lemma}
+\begin{proof}
+Delete the leaves one at a time. When the leaf at $s$ is deleted, $s$ still has degree $a_s$ (leaves are private) and every other neighbour of $s$ is a core vertex of current degree at least $d_F\ge3$. As in Lemma~\ref{lem:leaf}, the decrease of $R$ is at least
+\[
+\frac1{\sqrt{a_s}}-\frac{a_s-1}{\sqrt3}\Big(\frac1{\sqrt{a_s-1}}-\frac1{\sqrt{a_s}}\Big)=\frac{1}{\sqrt{a_s}}\Big(1-\frac{f(a_s)}{\sqrt3}\Big)>\frac{1}{\sqrt{a_s}}\Big(1-\frac1{2\sqrt3}\Big)>\frac{2}{3\sqrt{a_s}}.
+\]
+Summing, $R(G)-R(F)>\frac23\sum_S a_s^{-1/2}$, while $R(G)-R(F)<1$ by Theorem~\ref{thm:main}. The consequences follow from $a_s\ge4$, i.e.\ $a_s^{-1}\le\frac12a_s^{-1/2}$.
+\end{proof}
+
+\begin{lemma}\label{lem:vdel}
+If $v\in V(F)\setminus S$ has $a_v=4$, then $R(G-v)<R(G)$.
+\end{lemma}
+\begin{proof}
+For $u\in N(v)$ write $a=a_u\ge2$ ($v$ has no leaf neighbour). The edge $uv$ contributes $\frac{1}{2\sqrt a}$ to $R(G)$. The surviving edges whose weight increases are those at the neighbours of $v$; for such an edge $xy$ with old weights $\alpha=d_x^{-1/2}$, $\beta=d_y^{-1/2}$ and new weights $\alpha'\ge\alpha$, $\beta'\ge\beta$ we have $\alpha'\beta'-\alpha\beta\le(\alpha'-\alpha)\beta'+\alpha'(\beta'-\beta)$ and charge each term to the corresponding endpoint. The total charge to $u$ is at most $\big(\frac1{\sqrt{a-1}}-\frac1{\sqrt a}\big)(a-1)=\frac{f(a)}{\sqrt a}<\frac1{2\sqrt a}$, since every new weight is at most $1$. Summing over $u\in N(v)$ gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:four}
+If $v\in V(F)$ has $a_v=4$, then $v\in S$. Hence at most two vertices of $F$ have $a_v=4$, all others have $a_v\ge9$, and $\Delta\ge9$.
+\end{lemma}
+\begin{proof}
+Suppose $v\notin S$ and $a_v=4$, so $d_F(v)=4$.
+
+\emph{(i) $v$ has a neighbour in $S$.} Otherwise let $u\in N(v)$ minimise $a_u$. Then $d_y\ge a_u$ for all $y\in N(v)\setminus u$, and since $u\notin S$, every $x\in N(u)\setminus v$ is a core vertex with $d_x\ge4=a_v$. Lemma~\ref{lem:edge} gives $A_{uv}<0$, contradicting Lemma~\ref{lem:Ae}.
+
+So let $s\in N(v)\cap S$ with leaf $z$. Since $F$ is bridgeless, each component of $F-v$ sends at least two edges to $v$, so either $F-v$ is connected or it has exactly two components $C_1,C_2$, each joined to $v$ by two edges. (Leaves attach only to vertices of $S$, so the same holds for $G-v$.)
+
+\emph{(ii) $G-v$ connected.} For $x\in V(G-v)\setminus\{z\}$ we have $d_G(x,v)\le d_G(x,s)+1=d_G(x,z)$, so $\ecc_G(x)$ is attained at a vertex other than $v$, and $\ecc_{G-v}(x)\ge\ecc_G(x)\ge r$. The leaf $z$ is not a centre of $G-v$, its eccentricity exceeding that of $s$. Thus $\rad(G-v)\ge r$. Also $s$ keeps degree $a_s-1\ge3$, so $G-v$ is not a path. By Lemma~\ref{lem:vdel} and Theorem~\ref{thm:ilic}, $r=R(G)>R(G-v)\ge\rad(G-v)\ge r$, a contradiction.
+
+\emph{(iii) Two components.} Say $s\in C_1$, and let $D_i$ be the component of $G-v$ containing $C_i$ (it consists of $C_i$ and the leaves attached to it). Each $C_i$ contains a core vertex $y_i$ with $d_G(v,y_i)\ge2$: otherwise $C_i$ consists of the at most two $F$-neighbours of $v$ in $C_i$, which would have $d_F\le2$. For $x\in V(G)\setminus\{z\}$ choose $i$ with $x\notin D_i$; every $x$--$y_i$ path passes through $v$ (trivially if $x=v$), so $d_G(x,y_i)=d_G(x,v)+d_G(v,y_i)\ge d_G(x,v)+2\ge d_G(x,z)$, so deleting $z$ does not decrease $\ecc(x)$. Hence $\rad(G-z)\ge\rad(G)$, contradicting Lemma~\ref{lem:leafcrit}.
+
+The remaining statements follow from Lemma~\ref{lem:budget} and the fact that every $a_v$ is a perfect square; $\Delta\ge9$ because $N\ge4$.
+\end{proof}
+
+\begin{lemma}\label{lem:T}
+Let $T=\sum_{uv\in E(F)}(a_ua_v)^{-1/2}\big(a_u^{-1}+a_v^{-1}\big)$. Then $T<6$.
+\end{lemma}
+\begin{proof}
+By the formula in the proof of Lemma~\ref{lem:edge}, $A_{uv}$ is $-w_{uv}$ plus $t_{a_u}$ times the weight of each other edge at $u$, plus the analogous terms at $v$, where $w_{xy}=(d_xd_y)^{-1/2}$. Summing over $e\in E(F)$ and collecting by edges: a core edge $uv$ is deleted once and gains at $u$ under the deletion of the $d_F(u)-1$ other core edges at $u$ (similarly at $v$); a leaf edge at $s$ gains under the deletion of the $a_s-1$ core edges at $s$. Hence
+\begin{equation}\label{eq:sum}
+\sum_{e\in E(F)}A_e=\sum_{uv\in E(F)}w_{uv}\big[-1+(a_u-1-\varepsilon_u)t_{a_u}+(a_v-1-\varepsilon_v)t_{a_v}\big]+\sum_{s\in S}\frac{(a_s-1)t_{a_s}}{\sqrt{a_s}}.
+\end{equation}
+Now $\frac12-f(a)=a-\frac12-\sqrt{a(a-1)}=\frac{1/4}{a-\frac12+\sqrt{a(a-1)}}>\frac1{8a}$. So each bracket is less than $-\frac1{8a_u}-\frac1{8a_v}$, and each leaf term is less than $\frac{1}{2\sqrt{a_s}}$. By Lemmas~\ref{lem:Ae} and~\ref{lem:budget}, $0\le\sum_eA_e<-\frac T8+\frac12\cdot\frac32$, so $T<6$.
+\end{proof}
+
+(As a sanity check, identity~\eqref{eq:sum} was also compared with direct computation on random graphs; the script is in the repository.)
+
+\begin{lemma}\label{lem:order}
+$(N-1)^2<12r\Delta$ and $r\ge(3N-2)/(2\sqrt\Delta)$.
+\end{lemma}
+\begin{proof}
+Writing $R$ as a sum over oriented edges, $2r=2R(G)=\sum_{v}d_v^{-1/2}\sum_{u\in N(v)}d_u^{-1/2}\ge\Delta^{-1/2}\sum_{v\in V(F)}\sqrt{a_v}$. Similarly $T=\sum_{v\in V(F)}a_v^{-3/2}\sum_{u\in N_F(v)}a_u^{-1/2}\ge\Delta^{-1/2}\sum_{v\in V(F)}(1-\varepsilon_v/a_v)a_v^{-1/2}$. By Cauchy--Schwarz and Lemma~\ref{lem:T}, with all sums over $v\in V(F)$,
+\[
+\Big(\sum_{v\in V(F)}\sqrt{1-\varepsilon_v/a_v}\Big)^2\le\Big(\sum_v\sqrt{a_v}\Big)\Big(\sum_v\frac{1-\varepsilon_v/a_v}{\sqrt{a_v}}\Big)<2r\sqrt\Delta\cdot6\sqrt\Delta.
+\]
+Since $\sqrt{1-x}\ge1-x$, the left side is at least $(N-\sum_Sa_s^{-1})^2>(N-1)^2$ by Lemma~\ref{lem:budget}. For the second bound, Lemma~\ref{lem:four} gives $\sum_v\sqrt{a_v}\ge3(N-2)+2\cdot2$.
+\end{proof}
+
+\begin{lemma}\label{lem:packing}
+There are $x_0,\dots,x_\ell\in V(F)$ with $a_{x_0}=\Delta$, pairwise at $F$-distance at least $3$, each $x_i$ ($i\ge1$) at $F$-distance exactly $3$ from some earlier $x_j$, and every vertex of $F$ within $F$-distance $2$ of some $x_i$. For any such family,
+\[
+N\ge\Delta+4\ell,\qquad N\ge\Delta+9\ell-10,\qquad r\le\lceil 3\ell/2\rceil+3.
+\]
+\end{lemma}
+\begin{proof}
+Start with a vertex of maximum degree (it is a core vertex). While some vertex is at distance at least $3$ from the chosen set, connectivity gives one at distance exactly $3$; add it. The closed neighbourhoods $N_F[x_i]$ are pairwise disjoint; $|N_F[x_0]|=\Delta-\varepsilon_{x_0}+1\ge\Delta$ and $|N_F[x_i]|\ge4$, which gives the first bound. By Lemma~\ref{lem:four}, $|N_F[x_i]|=a_{x_i}-\varepsilon_{x_i}+1\ge9$ except for at most two indices, where it is at least $4$; this gives the second. For the third, if $\ell=0$ take $c=x_0$. Otherwise join each $x_i$ ($i\ge1$) to an earlier $x_j$ by a path of length $3$ in $F$; the union $J$ of these paths is connected with at most $3\ell$ edges, so a spanning tree of $J$ has diameter at most $3\ell$ and a centre $c$ at distance at most $\lceil3\ell/2\rceil$ from every $x_i$. Every core vertex is within $2$ of some $x_i$ and every leaf within $1$ of a core vertex, so $\ecc_G(c)\le\lceil3\ell/2\rceil+3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:full}]
+The graphs listed satisfy equality. Suppose $G$ is another equality graph; by Theorem~\ref{thm:main} we are in the situation of this section. Take the family of Lemma~\ref{lem:packing}.
+
+If $\ell\ge5$, then by Lemma~\ref{lem:packing} and AM--GM, $(N-1)^2\ge(\Delta+9\ell-11)^2\ge4\Delta(9\ell-11)$, while Lemmas~\ref{lem:order} and~\ref{lem:packing} give $(N-1)^2<12\Delta(\frac{3\ell}2+\frac72)=(18\ell+42)\Delta$. But $36\ell-44>18\ell+42$ for $\ell\ge5$.
+
+If $1\le\ell\le4$, then $r\ge\frac{3\Delta+12\ell-2}{2\sqrt\Delta}\ge3\sqrt{4\ell-\frac23}$ by AM--GM, that is $r>5,8,10,11$ for $\ell=1,2,3,4$, whereas $r\le5,6,8,9$ respectively.
+
+If $\ell=0$, then $r\le3$, but $N\ge\Delta\ge9$ gives $r\ge\frac{3\Delta-2}{2\sqrt\Delta}\ge\frac{25}6$, as $x\mapsto\frac{3x^2-2}{2x}$ is increasing.
+\end{proof}
+
 
 \section*{Declaration of AI usage}
-The author found the proofs with the help of large language models (OpenAI GPT-6.3 Astra and Anthropic Claude), which proposed and cross-checked the arguments; computational checks used nauty. A Lean 4 formalization (https://github.com/gruizu/randic-radius-equality) verifies Corollary~\ref{cor:delta2} in the form ``$\delta(G)\ge2$ and $R(G)=\rad(G)$ imply that $G$ is 2-regular'', with Ili\'c's theorem as an explicit hypothesis; the leaf part of Theorem~\ref{thm:main} is not yet formalized. An adversarial review by GPT-6.3 Astra found three minor inaccuracies, corrected in this version.
+The author found the proofs with the help of large language models (OpenAI GPT-6.3 Astra and Anthropic Claude), which proposed and cross-checked the arguments; computational checks used nauty. A Lean 4 formalization (https://github.com/gruizu/randic-radius-equality) verifies Corollary~\ref{cor:delta2} in the form ``$\delta(G)\ge2$ and $R(G)=\rad(G)$ imply that $G$ is 2-regular'', with Ili\'c's theorem as an explicit hypothesis; the leaf part of Theorem~\ref{thm:main} and Section~\ref{sec:leaves} are not yet formalized. Adversarial reviews by GPT-6.3 Astra found three minor inaccuracies in Sections 2--6 and five minor presentation issues in Section~\ref{sec:leaves}, all corrected in this version.
 
 \begin{thebibliography}{9}
 \bibitem{ilic} A. Ili\'c, preprint arXiv:2612.21083 (2026).
