@@ -4,6 +4,11 @@ import RandicRadius
 standard ones (`propext`, `Classical.choice`, `Quot.sound`). Ilić's theorem is NOT an axiom:
 it is the explicit hypothesis `RR.IlicStatement`. -/
 
+-- Main result: minimum degree ≥ 2 and R(G) = rad(G) imply G is 2-regular (a cycle).
+#check @RR.main_delta_two
+#print axioms RR.main_delta_two
+-- Bridge theorem (minimum degree ≥ 2 version) and bridgeless case.
+#print axioms RR.no_bridge
 #print axioms RR.bridgeless_two_regular
 #print axioms RR.randic_del_lt
 #print axioms edge_deletion

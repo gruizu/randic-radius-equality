@@ -15,4 +15,6 @@ mutate RandicRadius/Inequalities.lean 's|Real.sqrt (t \* (t - 1)) - (t - 1) < 1 
 mutate RandicRadius/Inequalities.lean 's|3 / 2 - Real.sqrt 2 ≤ 2 - Real.sqrt 2|7 / 4 - Real.sqrt 2 ≤ 2 - Real.sqrt 2|' "bridge constant 7/4 instead of 3/2"
 mutate RandicRadius/Inequalities.lean 's|(ha : 2 ≤ a) (hSx : Sx ≤ a - 1)|(ha : 2 ≤ a) (hSx : Sx ≤ 2 * a)|' "leaf lemma with false bound Sx ≤ 2a"
 mutate RandicRadius/Bridgeless.lean 's|∀ v, G.degree v = 2 := by|∀ v, G.degree v = 3 := by|' "conclusion degree 3 instead of 2"
+mutate RandicRadius/Bridge.lean 's|3 / 2 - Real.sqrt 2 ≤ 2 - Real.sqrt 2 - 1 / Real.sqrt (2 \* a)|2 - Real.sqrt 2 ≤ 2 - Real.sqrt 2 - 1 / Real.sqrt (2 * a)|' "bridge scalar bound raised to 2 - sqrt 2"
+mutate RandicRadius/Bridge.lean 's|(hδ : ∀ v, 2 ≤ G.degree v) (heq : randic G = rad G) : ∀ v, G.degree v = 2 :=|(hδ : ∀ v, 1 ≤ G.degree v) (heq : randic G = rad G) : ∀ v, G.degree v = 2 :=|' "main theorem with minimum degree 1 (false: K_2)"
 exit $fail

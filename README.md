@@ -15,8 +15,8 @@ computer checks.
 | Real-analytic inequalities behind every lemma (edge deletion, leaf deletion, bridge constant 3/2 − √2) | ✅ | ✅ compiled |
 | Deleting an edge minimising d_u + d_v strictly lowers R (graph level) | ✅ | ✅ compiled |
 | **Bridgeless case:** a connected bridgeless graph with all degrees ≥ 2 and R = rad is 2-regular, i.e. an even cycle | ✅ | ✅ compiled (Ilić's theorem as an explicit hypothesis) |
-| **Bridge theorem:** in any graph with R = rad, every bridge is a pendant edge | ✅ | 🔧 in progress (path-attachment construction compiled) |
-| **Corollary:** for minimum degree ≥ 2, R = rad only for even cycles | ✅ | 🔧 follows once the bridge theorem compiles |
+| **Bridge theorem:** in any graph with R = rad, every bridge is a pendant edge | ✅ | ✅ compiled for minimum degree ≥ 2 (`RR.no_bridge`); general version with leaves not yet |
+| **Main theorem:** for connected G with minimum degree ≥ 2, R = rad forces G to be 2-regular, i.e. a cycle (`RR.main_delta_two`) | ✅ | ✅ compiled (Ilić's theorem as an explicit hypothesis) |
 | Leaves: all degrees perfect squares, no two leaves share a neighbour, core bridgeless with δ ≥ 3 | ✅ | ❌ not yet |
 | Remaining case (bridgeless core with private leaves) | ❌ open | ❌ |
 
