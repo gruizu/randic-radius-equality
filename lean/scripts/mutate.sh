@@ -19,4 +19,7 @@ mutate RandicRadius/Bridge.lean 's|3 / 2 - Real.sqrt 2 ≤ 2 - Real.sqrt 2 - 1 /
 mutate RandicRadius/Bridge.lean 's|(hδ : ∀ v, 2 ≤ G.degree v) (heq : randic G = rad G) : ∀ v, G.degree v = 2 :=|(hδ : ∀ v, 1 ≤ G.degree v) (heq : randic G = rad G) : ∀ v, G.degree v = 2 :=|' "main theorem with minimum degree 1 (false: K_2)"
 mutate RandicRadius/Section7.lean 's|1 / 2 - 1 / (8 \* a)|1 / 2 - 1 / (4 * a)|' "sharpened f bound with 1/(4a) (false for large a)"
 mutate RandicRadius/Section7.lean 's|(h5 : 2 \* r ≤ 3 \* ℓ + 7)|(h5 : 2 * r ≤ 3 * ℓ + 9)|' "radius bound weakened to 2r ≤ 3l+9 (satisfiable: l=0, x=3, r=4.5, N=9)"
+mutate RandicRadius/Section7Graph.lean 's|1 / Real.sqrt ((G.degree u : ℝ) \* G.degree v) / G.degree u < 6 := by|1 / Real.sqrt ((G.degree u : ℝ) * G.degree v) / G.degree u < 5 := by|' "T < 5 instead of T < 6"
+mutate RandicRadius/Section7Graph.lean 's|(1 / Real.sqrt (G.degree u)) < 3 / 2)|(1 / Real.sqrt (G.degree u)) < 2)|' "leaf budget 2 instead of 3/2"
+mutate RandicRadius/Section7Graph.lean 's|randic (del G u v) = randic G - 1 / Real.sqrt|randic (del G u v) = randic G + 1 / Real.sqrt|' "edge-deletion formula with wrong sign"
 exit $fail

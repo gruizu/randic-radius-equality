@@ -17,3 +17,8 @@ it is the explicit hypothesis `RR.IlicStatement`. -/
 #print axioms f_lt_half_sub
 #print axioms leaf_budget_step
 #print axioms section7_final
+-- Section 7 at graph level (case with leaves), Ilić's theorem as hypothesis.
+#print axioms RR.lemma15
+#print axioms RR.randic_del_eq
+#print axioms RR.sum_Aedge
+#print axioms RR.T_lt_six
