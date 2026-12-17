@@ -31,3 +31,4 @@ it is the explicit hypothesis `RR.IlicStatement`. -/
 -- Section 7 assembled: Theorem 2 (case with leaves) and Lemma 18 as explicit hypotheses.
 #check @RR.section7_assembled
 #print axioms RR.section7_assembled
+#print axioms RR.randic_vdel_lt
