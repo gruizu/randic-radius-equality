@@ -75,3 +75,40 @@ theorem section7_final (N r x : ℝ) (ℓ : ℕ) (hx : 3 ≤ x)
       nlinarith
     interval_cases ℓ <;> push_cast at hk <;> nlinarith [sq_nonneg (x - 5 / 3), sq_nonneg (x - 13 / 6),
       sq_nonneg (x - 8 / 3), sq_nonneg (x - 19 / 6)]
+
+/-- Variant of `section7_final` with the radius bound `r ≤ 3k + 3`, `2k ≤ ℓ + 1`
+(i.e. `r ≤ 3⌈ℓ/2⌉ + 3`), which is what the packing lemma gives when the centre is taken
+among the packing vertices. -/
+theorem section7_final_idx (N r x : ℝ) (ℓ k : ℕ) (hx : 3 ≤ x)
+    (h1 : (N - 1) ^ 2 < 12 * r * x ^ 2)
+    (h2 : 3 * N - 2 ≤ 2 * r * x)
+    (h3 : x ^ 2 + 4 * ℓ ≤ N)
+    (h4 : x ^ 2 + 9 * ℓ - 10 ≤ N)
+    (hk : 2 * k ≤ ℓ + 1)
+    (h5 : r ≤ 3 * k + 3) : False := by
+  have hx0 : 0 ≤ x := by linarith
+  have hD : 9 ≤ x ^ 2 := by nlinarith
+  have hk' : (2 * k : ℝ) ≤ ℓ + 1 := by exact_mod_cast hk
+  by_cases hl : 6 ≤ ℓ
+  · have hl' : (6 : ℝ) ≤ ℓ := by exact_mod_cast hl
+    have hA : 0 ≤ x ^ 2 + 9 * ℓ - 11 := by nlinarith
+    have hB : (x ^ 2 + 9 * ℓ - 11) ^ 2 ≤ (N - 1) ^ 2 := by
+      have : x ^ 2 + 9 * ℓ - 11 ≤ N - 1 := by linarith
+      nlinarith
+    have hC : 4 * x ^ 2 * (9 * ℓ - 11) ≤ (x ^ 2 + 9 * ℓ - 11) ^ 2 := by
+      nlinarith [sq_nonneg (x ^ 2 - (9 * ℓ - 11))]
+    have h5' : 2 * r ≤ 3 * ℓ + 9 := by linarith
+    have hE : 12 * r * x ^ 2 ≤ 6 * (3 * ℓ + 9) * x ^ 2 := by
+      have : 0 ≤ x ^ 2 := sq_nonneg x
+      nlinarith
+    have : 4 * x ^ 2 * (9 * ℓ - 11) < 6 * (3 * ℓ + 9) * x ^ 2 := by linarith
+    nlinarith
+  · push Not at hl
+    have hq : 3 * x ^ 2 + 12 * ℓ - 2 ≤ 2 * (3 * k + 3) * x := by
+      have : 2 * r * x ≤ 2 * (3 * k + 3) * x := by nlinarith
+      nlinarith
+    have hk3 : k ≤ 3 := by omega
+    interval_cases ℓ <;> interval_cases k
+    all_goals first
+      | omega
+      | (push_cast at hq; nlinarith [sq_nonneg (x - 2), sq_nonneg (x - 3), sq_nonneg (x - 4)])

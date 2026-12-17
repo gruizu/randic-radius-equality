@@ -24,3 +24,6 @@ it is the explicit hypothesis `RR.IlicStatement`. -/
 #print axioms RR.T_lt_six
 #print axioms RR.order_bound
 #print axioms RR.order_bound2
+#print axioms RR.two_mul_rad_le_card
+#print axioms RR.packing
+#print axioms section7_final_idx
