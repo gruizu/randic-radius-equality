@@ -22,4 +22,5 @@ mutate RandicRadius/Section7.lean 's|(h5 : 2 \* r ≤ 3 \* ℓ + 7)|(h5 : 2 * r 
 mutate RandicRadius/Section7Graph.lean 's|1 / Real.sqrt ((G.degree u : ℝ) \* G.degree v) / G.degree u < 6 := by|1 / Real.sqrt ((G.degree u : ℝ) * G.degree v) / G.degree u < 5 := by|' "T < 5 instead of T < 6"
 mutate RandicRadius/Section7Graph.lean 's|(1 / Real.sqrt (G.degree u)) < 3 / 2)|(1 / Real.sqrt (G.degree u)) < 2)|' "leaf budget 2 instead of 3/2"
 mutate RandicRadius/Section7Graph.lean 's|randic (del G u v) = randic G - 1 / Real.sqrt|randic (del G u v) = randic G + 1 / Real.sqrt|' "edge-deletion formula with wrong sign"
+mutate RandicRadius/Section7Graph.lean 's|- 1) ^ 2 < 12 \* randic G \* D := by|- 1) ^ 2 < 11 * randic G * D := by|' "order bound with 11 instead of 12"
 exit $fail

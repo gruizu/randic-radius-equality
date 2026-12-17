@@ -22,3 +22,5 @@ it is the explicit hypothesis `RR.IlicStatement`. -/
 #print axioms RR.randic_del_eq
 #print axioms RR.sum_Aedge
 #print axioms RR.T_lt_six
+#print axioms RR.order_bound
+#print axioms RR.order_bound2
