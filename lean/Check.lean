@@ -27,3 +27,4 @@ it is the explicit hypothesis `RR.IlicStatement`. -/
 #print axioms RR.two_mul_rad_le_card
 #print axioms RR.packing
 #print axioms section7_final_idx
+#print axioms RR.leaf_budget_core

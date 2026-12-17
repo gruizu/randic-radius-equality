@@ -26,4 +26,5 @@ mutate RandicRadius/Section7Graph.lean 's|- 1) ^ 2 < 12 \* randic G \* D := by|-
 mutate RandicRadius/Packing.lean 's|2 \* rad G ≤ Fintype.card V := by|3 * rad G ≤ Fintype.card V := by|' "radius bound n/3 instead of n/2 (false for paths)"
 mutate RandicRadius/Lemma21.lean 's|2 \* k ≤ ℓ + 1 ∧ rad G ≤ 3 \* k + 3 := by|2 * k ≤ ℓ + 1 ∧ rad G ≤ 3 * k + 2 := by|' "packing radius 3k+2 instead of 3k+3"
 mutate RandicRadius/Section7.lean 's|(h5 : r ≤ 3 \* k + 3) : False|(h5 : r ≤ 3 * k + 5) : False|' "index-centre radius bound 3k+5 (satisfiable: l=k=0, x=3, r=5, N=9)"
+mutate RandicRadius/Lemma16.lean 's|randic (coreGraph G) + 2 / 3 \* ∑ u ∈ univ.filter (IsCore G),|randic (coreGraph G) + 3 / 4 * ∑ u ∈ univ.filter (IsCore G),|' "leaf budget constant 3/4 instead of 2/3"
 exit $fail
