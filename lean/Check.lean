@@ -28,3 +28,6 @@ it is the explicit hypothesis `RR.IlicStatement`. -/
 #print axioms RR.packing
 #print axioms section7_final_idx
 #print axioms RR.leaf_budget_core
+-- Section 7 assembled: Theorem 2 (case with leaves) and Lemma 18 as explicit hypotheses.
+#check @RR.section7_assembled
+#print axioms RR.section7_assembled
