@@ -13,3 +13,7 @@ import RandicRadius.Assembly
 import RandicRadius.Lemma17
 import RandicRadius.Induce
 import RandicRadius.Lemma18
+import RandicRadius.BridgeLeaf
+import RandicRadius.Squares
+import RandicRadius.Theorem2
+import RandicRadius.Classification

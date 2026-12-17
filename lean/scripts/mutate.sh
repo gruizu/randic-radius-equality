@@ -29,4 +29,8 @@ mutate RandicRadius/Section7.lean 's|(h5 : r ≤ 3 \* k + 3) : False|(h5 : r ≤
 mutate RandicRadius/Lemma16.lean 's|randic (coreGraph G) + 2 / 3 \* ∑ u ∈ univ.filter (IsCore G),|randic (coreGraph G) + 3 / 4 * ∑ u ∈ univ.filter (IsCore G),|' "leaf budget constant 3/4 instead of 2/3"
 mutate RandicRadius/Assembly.lean 's|G.degree u = 4 → leafCnt G u = 1) : False := by|G.degree u = 4 → leafCnt G u ≤ 1) : False := by|' "assembly without Lemma 18"
 mutate RandicRadius/Lemma18.lean 's|^    1 ≤ leafCnt G v := by|    2 ≤ leafCnt G v := by|' "Lemma 18 claiming two leaves"
+mutate RandicRadius/Classification.lean 's|    Fintype.card V ≤ 2 ∨ ((∀ v, G.degree v = 2) ∧ Even (Fintype.card V)) := by|    Fintype.card V ≤ 1 ∨ ((∀ v, G.degree v = 2) ∧ Even (Fintype.card V)) := by|' "classification without P2"
+mutate RandicRadius/Theorem2.lean 's|rad (subG (vdel G z) (univ.erase z)) < rad G := by|rad (subG (vdel G z) (univ.erase z)) + 1 < rad G := by|' "leaf deletion lowers radius by 2"
+mutate RandicRadius/Squares.lean 's|    ∀ u, IsSquare (G.degree u) := by|    ∀ u, IsSquare (G.degree u + 1) := by|' "degrees plus one are squares"
+mutate RandicRadius/BridgeLeaf.lean 's|(u v : V) (hu3 : 3 ≤ G.degree u) (hv3 : 3 ≤ G.degree v) (hPu : P u)|(u v : V) (hu3 : 2 ≤ G.degree u) (hv3 : 2 ≤ G.degree v) (hPu : P u)|' "bridge lemma with degree-2 ends"
 exit $fail

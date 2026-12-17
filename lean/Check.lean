@@ -34,3 +34,14 @@ it is the explicit hypothesis `RR.IlicStatement`. -/
 #print axioms RR.randic_vdel_lt
 -- Lemma 18: a core vertex of degree 4 has a leaf (with the leaf-criticality hypothesis).
 #print axioms RR.lemma18
+-- Theorem 2 (case with leaves): leaf deletion, bridges, squares, core.
+#print axioms RR.leaf_crit
+#print axioms RR.leaf_unique
+#print axioms RR.no_bridge'
+#print axioms RR.degrees_square
+#print axioms RR.core_RF
+-- FULL CLASSIFICATION (hypotheses: Ilić's theorem and Besicovitch's theorem, stated explicitly).
+#print RR.IlicStatement
+#print RR.BesicovitchStatement
+#check @RR.classification
+#print axioms RR.classification
