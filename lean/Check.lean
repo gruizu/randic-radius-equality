@@ -32,3 +32,5 @@ it is the explicit hypothesis `RR.IlicStatement`. -/
 #check @RR.section7_assembled
 #print axioms RR.section7_assembled
 #print axioms RR.randic_vdel_lt
+-- Lemma 18: a core vertex of degree 4 has a leaf (with the leaf-criticality hypothesis).
+#print axioms RR.lemma18

@@ -28,4 +28,5 @@ mutate RandicRadius/Lemma21.lean 's|2 \* k ≤ ℓ + 1 ∧ rad G ≤ 3 \* k + 3 
 mutate RandicRadius/Section7.lean 's|(h5 : r ≤ 3 \* k + 3) : False|(h5 : r ≤ 3 * k + 5) : False|' "index-centre radius bound 3k+5 (satisfiable: l=k=0, x=3, r=5, N=9)"
 mutate RandicRadius/Lemma16.lean 's|randic (coreGraph G) + 2 / 3 \* ∑ u ∈ univ.filter (IsCore G),|randic (coreGraph G) + 3 / 4 * ∑ u ∈ univ.filter (IsCore G),|' "leaf budget constant 3/4 instead of 2/3"
 mutate RandicRadius/Assembly.lean 's|G.degree u = 4 → leafCnt G u = 1) : False := by|G.degree u = 4 → leafCnt G u ≤ 1) : False := by|' "assembly without Lemma 18"
+mutate RandicRadius/Lemma18.lean 's|^    1 ≤ leafCnt G v := by|    2 ≤ leafCnt G v := by|' "Lemma 18 claiming two leaves"
 exit $fail
